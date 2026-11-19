@@ -11,12 +11,13 @@ For this we look at a very basic version of player strategy, they pick a thresho
 - Dealer stands on 17 (including soft 17) unless stated
 - Blackjack pays 3:2; a dealer blackjack beats any player hand except a player blackjack
 - Main results are computed exactly
-- Each result is verified by Monte Carlo simulations (1,000,000 simulations)
+- Results in parts 1-3 are verified by Monte Carlo simulations (1,000,000 simulations)
 
 
 ## Results
-- Against a player using their best fixed threshold, standing on 17 maximises the house edge (5.21%)
+- Against a player using their best fixed threshold, standing on 17 maximises the house edge (5.67%)
 - Against a best-responding player, the house only has a positive edge when the dealer stands on 16 or 17
+- Using Basic Strategy, house edge is reduced from 5.67% to 2.42% and then reduced again to 1.09% (with double down)
 
 
 ## 1. Dealer final totals by stopping threshold
@@ -131,8 +132,6 @@ The simulation recovers the same best response for five of the six dealer rules.
 Against dealer 17 it selects 15 rather than 16: the exact gap is only 0.07 percentage points, below the ~0.2-point simulation error.
 This is why the exact method is used for the final results.
 
-## 4 Basic Strategy using the dealers upcard
-We now use python to find out a players best response given the dealers upcard and the cards that they have.
 
 ## Part 4: Basic strategy (hit/stand only)
 
@@ -190,6 +189,8 @@ This means they can double their bet to get one more card.
 | A6 | H | D | D | D | D | H | H | H | H | H |
 | A7 | S | D | D | D | D | S | S | H | H | H |
 | A8–A9 | S | S | S | S | S | S | S | S | S | S |
+
+With this new strategy house edge falls to 1.09%.
 
 ## Limitations and next steps
 - Splitting is not considered which would reduce the house edge even further.
