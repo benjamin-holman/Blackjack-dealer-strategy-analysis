@@ -195,3 +195,4 @@ With this new strategy house edge falls to 1.09%.
 ## Limitations and next steps
 - Splitting is not considered which would reduce the house edge even further.
 - The infinite-deck assumption removes card-removal effects. A finite shoe would allow analysis of card counting.
+- Casino doesn't differentiate between soft and hard 17.
